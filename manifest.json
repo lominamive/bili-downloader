@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "B站下載助手",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在 B 站影片頁選清晰度，一鍵合併下載，或把聲音與畫面分開下載。",
   "minimum_chrome_version": "111",
   "content_scripts": [

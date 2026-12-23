@@ -8,13 +8,13 @@
 
 ## 安裝（Chrome / Edge）
 
-1. 在網址列打開 `chrome://extensions`（Edge 是 `edge://extensions`）
-2. 打開「開發人員模式」
-3. 把整個 `bili-downloader` 資料夾從檔案總管拖到這個頁面上
+1. 下載 [bili-downloader.zip](https://github.com/lominamive/bili-downloader/releases/latest/download/bili-downloader.zip)，按右鍵選「解壓縮全部」
+2. 在網址列打開 `chrome://extensions`（Edge 是 `edge://extensions`），打開「開發人員模式」
+3. 把解壓縮後的 `bili-downloader` 資料夾從檔案總管拖到這個頁面上
    （或按「載入未封裝項目」，點一下 `bili-downloader` 再按「選擇資料夾」。那個視窗只列資料夾、不列檔案，看起來像空的是正常的）
 4. 清單裡出現「B站下載助手」後，重新整理已經開著的 B 站分頁
 
-資料夾要留在原處，移走或刪掉插件就會失效。改過程式後，到同一頁按插件上的重新載入。
+資料夾要留在原處，移走或刪掉插件就會失效。插件不會自動更新，有新版時重新下載，覆蓋原本的資料夾，再到同一頁按重新載入。改過程式後，到同一頁按插件上的重新載入。
 
 ## 使用上要知道的
 

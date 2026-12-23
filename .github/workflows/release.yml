@@ -1,0 +1,25 @@
+# 推送 v 開頭的標籤時，打包插件並建立 Release
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 打包並發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          test "$(jq -r .version manifest.json)" = "$version"
+          # 檔案直接放在最外層，解壓縮後就是可以拖進瀏覽器的資料夾
+          git archive --format=zip -o bili-downloader.zip HEAD -- . ':!test' ':!.github'
+          awk -v v="## $version（" 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          printf '\n## 安裝\n\n下載下面的 **bili-downloader.zip**（不是 Source code），解壓縮後把 `bili-downloader` 資料夾拖到 `chrome://extensions`。\n' >> notes.md
+          gh release create "$GITHUB_REF_NAME" bili-downloader.zip --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
