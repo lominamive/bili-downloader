@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "B站下載助手",
+  "version": "1.0.0",
+  "description": "在 B 站影片頁選清晰度，一鍵合併下載，或把聲音與畫面分開下載。",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/*/video/*",
+        "https://www.bilibili.com/list/*",
+        "https://www.bilibili.com/*/list/*"
+      ],
+      "js": ["remux.js", "bilibili.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
